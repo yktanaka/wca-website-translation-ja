@@ -76,6 +76,9 @@ ja:
       '3': Bo3
       a: Ao5
       m: Mo3
+      "h": 1対1対戦
+      "5": Bo5
+    "5": Best of 5
   rounds:
     '0':
       name: 予選ラウンド
@@ -114,6 +117,8 @@ ja:
     attempt_name: '第%{number}試技'
   round:
     name: '%{event_name} %{round_name}'
+    title: ラウンド
+    round_number: '%{round_number}回戦'
   advancement_condition:
     short:
       ranking: '上位%{ranking}名'
@@ -122,21 +127,20 @@ ja:
         time: '%{round_format} < %{time}'
         moves: '%{round_format} < %{moves}'
         points: '%{round_format} > %{points}'
+      all_advance: 全員
     ranking: '上位%{ranking}名が次のラウンドに進出します。'
     percent: '上位%{percent}%が次のラウンドに進出します。'
     attempt_result:
       time: '%{time}未満の%{round_format}で次のラウンドに進出'
       moves: '%{moves}手未満の%{round_format}で次のラウンドに進出'
       points: '%{points}ポイントを超える%{round_format}で次のラウンドに進出'
+    all_advance: 全競技者が次のラウンドに進出します。
   cutoff:
     time:
-      zero: '最初の %{count} 試技までに %{time} 未満'
       other: '最初の %{count} 試技までに %{time} 未満'
     moves:
-      zero: '最初の %{count} 試技までに %{moves} 手未満'
       other: '最初の %{count} 試技までに %{moves} 手未満'
     points:
-      zero: '最初の %{count} 試技までに %{points} ポイント超'
       other: '最初の %{count} 試技までに %{points} ポイント超'
   time_limit:
     cumulative:
@@ -172,12 +176,15 @@ ja:
     solve_time:
       unit_seconds: 秒
       unit_moves: 手
+    country: 地域
+    back_to_top: 上へ戻る
+    back: 戻る
   oauth:
     applications:
       your_apps: OAuth アプリケーション
       new: 新規登録
       name: アプリ名
-      callback_url: コールバック URL
+      callback_url: コールバックURL
       owner: 所有者
       application_id: アプリケーション ID
       actions: 操作
@@ -215,6 +222,8 @@ ja:
         receive_delegate_reports: 代理人レポートをメールで受け取る。
         user_preferred_events: お気に入り種目
         otp_attempt: '二要素認証コードを入力してください:'
+        subRegion: 地区
+        delegate_reports_region: 以下地域の代理人レポートのみを受け取る
       registration:
         guests: 見学者人数
         comments: 補足事項
@@ -224,6 +233,9 @@ ja:
         birthday: 生年月日
         registration_competition_events: 参加競技種目
         email: メールアドレス
+        administrative_notes: 管理者メモ
+        search: 検索
+        too_few_chars: 文字数不足
       competition_tab:
         content: 内容
         name: 名前
@@ -382,18 +394,28 @@ ja:
         wca_id: WCA ID
         dob: 生年月日
         document: ドキュメント
+      contact_wrt:
+        wca_id: WCA ID
     errors:
       dob_contact:
         dob_invalid: はフォーマットが正しくありません
+    competition_link_html: 大会ページは<a href='%{url}'>こちら</a>
   errors:
     messages:
       wrong_size: 'はファイルサイズが不適切です (%{file_size} に変更してください) 。'
       size_too_small: 'はファイルサイズが小さすぎます (%{file_size} 以上にしてください)。'
       size_too_big: 'はファイルサイズが大きすぎます (%{file_size} 以下にしてください) 。'
+      no_permission: アクセス権限がありません。
+    next_frontend:
+      title: ページ表示エラーが発生しました
+      description: エラーが解決しない場合、以下の情報をWSTに報告してください
+      details: エラー詳細
   devise:
     passwords:
       edit:
         new_password_confirmation: パスワード再入力
+      send_paranoid_instructions: 
+        WCAアカウントが登録されている場合は、そのメールアドレスにパスワードリセットメールが送信されます。
     sessions:
       new:
         sign_in: ログイン
@@ -415,6 +437,10 @@ ja:
             unknown: メール送信時にエラーが発生しました。WSTに連絡を取ってください。
           otp_email:
             subject: あなたのワンタイムパスワード
+            2fa_attempt: 
+              WCAウェブサイトの認証を実行中です。二要素認証が有効なため、メールでワンタイムパスワードを送信しました。ワンタイムパスワードを確認してください：
+            disclaimer: 
+              認証コードをリクエストしていない場合、このメールへの返信ですぐWSTに知らせてください。いずれかのデバイスで有効なセッションがあるか、パスワードが漏洩している可能性があります。
           name: 二要素認証（2FA）
           support_desc_html: 'WCAウェブサイトはワンタイムパスワードによる%{two_factor_link}に対応しています。'
           options:
@@ -446,6 +472,19 @@ ja:
           backup_codes_warning: 
             バックアップコードは以下に表示されています。すぐに記録してください。これは暗号化され、再度表示することはできません。
           email_auth_desc: ログイン時にワンタイムパスワードをメールにて発行することができます。
+          dedicated_app_desc_html: 
+            WSTはワンタイムパスワード生成に%{authy}の導入を推奨しています。<br/>%{google}、%{apple}、%{microsoft}等で代用することも可能です。
+          disable_section_title: 二要素認証を無効化
+          disable_section_content: 
+            二要素認証を無効化しないことをWSTは強く推奨します。以下のボタンで無効化できますが、再び有効化するには、認証用デバイスの設定が再度必要となります。
+          disabled_success: 二要素認証を無効化しました。
+          disabled_failed: 二要素認証を無効化できませんでした。下記のエラーを確認してください。
+        redesign_notice: こちらは新しいログインページです。年内に古いログインページと置き換えられる予定です。
+        use_classic: 古いログインページに移動
+      destroy:
+        success: ログアウトしました。
+      destroy_other:
+        success: 他のデバイスからログアウトしました。
     shared:
       links:
         sign_in: ログイン
@@ -459,12 +498,22 @@ ja:
     mailer:
       confirmation_instructions:
         subject: 新しいメールアドレス認証を完了してください。
+    registrations:
+      new:
+        redesign_notice: こちらは新しいユーザー登録ページです。年内に古いユーザー登録ページと置き換えられる予定です。
   wca:
     errors:
       messages:
         form_error:
-          zero: エラーはありません。
           other: '%{count} 件のエラーがあります。'
+      error_pages:
+        500_error: エラーが発生しました。
+        500_contact_html: <a href=%{contact_url}>こちら</a>からエラー報告をお願いします。
+        400_error: アクセスしようとしたページは存在しません。
+        400_contact_html: おかしな挙動と思われる場合は、<a 
+          href=%{contact_url}>こちら</a>から報告してください。
+        comp_not_found: 大会ページが見つかりません
+        comp_not_found_action: ID "%{comp_id}" の大会が見つかりません。検索バーから再検索してください。
     doorkeeper:
       applications:
         help:
@@ -882,13 +931,10 @@ ja:
       undelete_banned: は出場停止されている競技者で、削除できません。
     registration_info_people:
       newcomer:
-        zero: 人 (初参加者)
         other: 人 (初参加者)
       returner:
-        zero: 人 (大会経験者)
         other: 人 (大会経験者)
       person:
-        zero: 人
         other: 人
     flash:
       not_using_wca: この大会は WCA 大会申し込みシステムを利用していません
@@ -914,7 +960,6 @@ ja:
     list:
       title: '%{comp} の参加申し込み一覧'
       edit: 編集
-      export_csv: CSV に出力
       email: メールアドレス
       not_paid: 未支払い
       registered:
@@ -1299,7 +1344,6 @@ ja:
           external_website: ウェブサイト
           external_registration_page: 参加申し込みページ
           uses_wca_registration: 参加申し込みに WCA ウェブサイトを使用する
-          uses_wca_live: 記録入力にWCA Liveを使用する。
         entry_fees:
           currency_code: 通貨コード
           base_entry_fee: 基本参加費
@@ -1441,6 +1485,7 @@ ja:
             allow_registration_without:
               'true': 参加申し込み時点で参加資格がない種目への参加申し込みを許可する
               'false': 参加申し込み時点での参加資格を要求する
+        website: {}
     registration_v2:
       pdf:
         link: '<0>%{pdfLink}</0> として'
@@ -1456,8 +1501,8 @@ ja:
       list:
         empty: なし
         spots_remaining_plural:
-          zero: 参加者定員の空きはありません
           other: '参加者定員の空きは%{count}人です'
+        no_spots_remaining: 参加者定員の空きはありません
         pending:
           information: 
             承認待ちは、参加費支払未了などの不完全な申し込みのみに使用してください。参加者定員に達している場合は、キャンセル待ちを使用してください。
@@ -1490,8 +1535,6 @@ ja:
         update_contact_message: '参加申し込みを以下のように更新することを希望します： %{update_params}'
         delete_contact_message: 参加申し込みの削除を希望します
         no_changes: 変更はありません
-        email_send: メール送信
-        email_copy: メールをコピー
         email_message: メールをコピーしました。メール送信の際、必要であればbccを使用してください。
         amount: 数
         no_self_update: 参加申し込みを更新する場合、主催者に連絡してください。
@@ -1749,6 +1792,8 @@ ja:
     competition_series_fields:
       add_series: シリーズ大会に追加
       remove_series: シリーズ大会から除外
+    live:
+      connection: {}
   competition_tabs:
     headers:
       tabs: タブ
@@ -1903,8 +1948,8 @@ ja:
             代理人</a>に連絡を取ってください。大会がWCAに公認されるには、WCA 代理人による監督が必須です。
           '4': >-
             詳細は<a target='_blank'
-            href='https://www.worldcubeassociation.org/organizer-guidelines'>WCA
-            Competition Organizer Guidelines</a> をご覧ください。
+            href='https://documents.worldcubeassociation.org/edudoc/organizer-handbook/organizer-handbook.pdf'>WCA
+            Competition Organizer Handbook</a> をご覧ください。
 
             <p>また、日本国内のWCA大会運営は<a
             href="https://speedcubing.or.jp/wca/about/">一般社団法人スピードキュービングジャパン</a>が統括していますので、こちらにもご相談ください。</p>
@@ -2083,6 +2128,9 @@ ja:
       create_success: 申請が送信されました。WCA 理事会によるレビューをお待ちください。
   logo:
     title: WCA ロゴ
+    headings:
+      usage_guidelines:
+        color: {}
   search_results:
     index:
       competitions: 大会
@@ -2117,7 +2165,7 @@ ja:
       title: 大会運営ガイドライン
       content1_html: >-
         大会運営に興味がある方は、<a
-        href="/organizer-guidelines">大会運営ガイドライン(英語)</a>をご覧ください。<p>また、日本国内のWCA大会運営は<a
+        href="https://documents.worldcubeassociation.org/edudoc/organizer-handbook/organizer-handbook.pdf">大会運営ガイドライン(英語)</a>をご覧ください。<p>また、日本国内のWCA大会運営は<a
         href="https://speedcubing.or.jp/wca/about/">一般社団法人スピードキュービングジャパン</a>が統括していますので、そちらにもご相談ください。</p>
       content2_html: この内容は重要な情報を含んでいます。すべての大会運営に関わる方が読むことが望ましいです。
   regulations_translations:
@@ -2135,73 +2183,6 @@ ja:
       各国語訳の追加・更新に興味がおありでしたら、<a
       href="https://github.com/thewca/wca-regulations-translations#translation-instructions">GitHubの翻訳レポジトリのチュートリアル</a>をご覧ください（日本語版については、<a
       href="mailto:info@speedcubing.or.jp">スピードキュービングジャパン</a>にご連絡ください）。
-  organizer_guidelines:
-    title: WCA 大会運営ガイドライン
-    paragraph1:
-      title: 大会運営のやり方
-      content: >-
-        すべての WCA の大会は WCA 代理人が参加し監督する必要があります。大会運営に興味がある方は、まずお近くの WCA
-        代理人にお問い合わせください。より詳細な情報を教えてくれるはずです。WCA 代理人がお近くの地域にいない場合、地域の上級代理人 (Senior
-        Delegate) にお問い合わせください。
-    paragraph2:
-      title: 大会運営に要する費用
-      content: >-
-        大会運営にかかる費用は国によっても異なり、開場の大きさやその他要因により異なります。費用をすべて参加費でまかなうことも可能ですが、参加費を安く抑えるためにも、スポンサーを探すことは強く推奨されます。また、WCA
-        代理人はボランティアのため給与を得ることはありませんが、運営はその旅費等の補償を行うことが望ましいです。
-    paragraph3:
-      title: 大会アナウンスの期限
-    paragraph4:
-      title: 開催地の方針
-      olist1:
-        '1': 共通の競技種目が開催されない。
-      content2: 「3x3x3 最少手数同時開催大会」とは、競技種目が 3x3x3 最少手数のみで複数の場所で同時に開催される WCA の大会のことを指します。
-      olist2:
-        '1':
-          content1: 3x3x3 最少手数同時開催大会は、別の大会の一部として開催することはできません。
-          alist1:
-            1a: これらの大会は同時に開催できません。
-        '2':
-          alist1:
-            2a: それらの大会の間は 5 日以上空いていることが望ましい、または
-            2b: 3x3x3 最少手数同時開催大会でない方の大会では 3x3x3 最少手数種目を開催してはならない。
-    paragraph-events:
-      title: 競技種目の告知
-      content: "大会にて開催される全ての種目は\b、大会を申請するに際し代理人により明示されなければなりません。その後の追加はWCATにより認可されなければなりません。"
-    paragraph5:
-      title: 競技者の人数制限
-    paragraph6:
-      title: 参加申し込みについて
-      content: >-
-        大会参加受付は先着順で受理されなければなりません。参加費の事前支払いが必要な場合は、参加費の支払いが完了した段階で参加受付が完了したものとします。これは大会ウェブサイトの支払い要領に明記されます。
-    paragraph7:
-      title: キャンセル待ちの管理
-      content1: >-
-        競技者の人数制限に達したら、キャンセル待ちリストに競技者を追加することが望ましいです。承認済み競技者が申し込みをキャンセルした場合、キャンセル待ちリストで次に控えている競技者を承認することができます。
-      content2: >-
-        参加費の事前支払い制を採用する場合、キャンセル待ちを繰り上げる際にはキャンセル待ち最上位に支払期限 (例 : 48 時間)
-        を設けることが推奨されます。期限以内に支払われないか辞退した場合その権利は次に移行させ、空き枠が埋まるまでこれを繰り返します。
-      content3: >-
-        競技者が正常の参加申し込み手続きせずに競技した場合、その競技者の結果は過去にさかのぼって抹消されます
-        (競技者定員に反していなくても適用されます)。
-    paragraph8:
-      title: 大会前にやること
-      list:
-        '1': 大会を告知する前に、大会ページで公開するためのスケジュールが必要です。このスケジュールは後で変更することができます。
-        '2': >-
-          競技者をグループに分割し、スコアシートは必ず印刷し、グループごとに分けて準備しておくことが望ましいです。少なくとも 1
-          回戦のスクランブラを決めていくことも推奨されます。スクランブラは信頼できる人が望ましいです。
-    paragraph9:
-      title: 大会中にやること
-      content: >-
-        大会運営チームが大会中でやることについて WCA 代理人と話し合うことが望ましいです。よくあるタスクは以下の通りです
-        (これらは他の信頼できる人に依頼することもできます):
-      list:
-        '1': 受付デスクを管理すること
-        '2': 司会すること
-        '3': グループを招集してスコアシートを並べること
-        '4': スコアを記録し結果を印刷すること
-        '5': スクランブラとジャッジを確保すること
-        '6': '会場に関する運営事項に対処すること (例: 鍵や WiFi)'
   media:
     common:
       view_media_page: メディア一覧
@@ -2231,3 +2212,34 @@ ja:
   footer:
     privacy: プライバシーポリシー
     disclaimer: 免責事項
+  media_and_instagram: {}
+  database: {}
+  qualification: {}
+  trainee_delegate_application: {}
+  user_groups: {}
+  payments:
+    errors: {}
+    payment_setup: {}
+  score_tools:
+    tools: {}
+  validators: {}
+  user_roles:
+    email: {}
+  merch: {}
+  tickets: {}
+  scramble_set:
+    name: スクランブル%{letter_code}
+    group: グループ%{number}
+    attempt: 第%{number}試技
+  activity:
+    registration: 当日参加申し込み
+    checkin: 受付
+    tutorial: 初心者レクチャー
+    multi: 3x3x3 複数目隠し キューブ提出
+    breakfast: 朝食
+    lunch: 昼食
+    dinner: 夕食
+    awards: 表彰式
+    setup: 会場準備
+    teardown: 原状復帰
+    misc: その他
